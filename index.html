@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>DATOS PERSONALES</title>
+    
+    <style>
+        /* CSS: Estética mejorada */
+        body {
+            /* Fondo con degradado elegante */
+            background: linear-gradient(135deg, #eedf07 0%, #cf1104 100%);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .tarjeta {
+            background-color: #a5251c(150, 149, 64);
+            width: 380px;
+            padding: 40px;
+            border-radius: 5px; /* Bordes muy redondeados */
+            box-shadow: 0 25px 25px rgba(0, 0, 0, 0.705);
+            text-align: center;
+            display: none; /* Se activa con JavaScript */
+        }
+
+        h2 {
+            color: #000000;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+    
+        .info {
+            text-align: left;
+            background-color: #e6dd60;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .dato-fila {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #000000;
+            padding-bottom: 5px;
+        }
+
+        .etiqueta {
+            font-weight: bold;
+            color: C;
+            font-size: 14px;
+        }
+
+        .valor {
+            color: #000000;
+            font-weight: 600;
+        }
+
+        /* Icono de género grande */
+        #icono {
+            font-size: 80px;
+            margin: 10px 0;
+            display: block;
+            /* Sombra suave al icono */
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1));
+        }
+
+        .azul { color: #130497; }
+        .rosa { color: #bd004b; }
+
+        button {
+            background-color: #570000;
+            color: #ffffff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.1s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tarjeta" id="miTarjeta">
+        <h2>HOJA PERSONAL</h2>
+        <div class="linea"></div>
+        
+        <span id="icono"></span>
+
+        <div class="info">
+            <div class="dato-fila">
+                <span class="etiqueta">NOMBRE</span>
+                <span class="valor" id="txtNombre"></span>
+            </div>
+            <div class="dato-fila">
+                <span class="etiqueta">APELLIDOS</span>
+                <span class="valor" id="txtApellidos"></span>
+            </div>
+            <div class="dato-fila">
+                <span class="etiqueta">FECHA DE NACIMIENTO</span>
+                <span class="valor" id="txtFecha"></span>
+            </div>
+            <div class="dato-fila">
+                <span class="etiqueta">TIPO DE SANGRE</span>
+                <span class="valor" id="txtSangre"></span>
+            </div>
+            <div class="dato-fila">
+                <span class="etiqueta">ALTURA</span>
+                <span class="valor"><span id="txtAltura"></span>cm</span>
+            </div>
+            <div class="dato-fila">
+                <span class="etiqueta">PESO</span>
+                <span class="valor"><span id="txtPeso"></span> kg</span>
+            </div>
+        </div>
+        
+               <button onclick="location.reload()">NUEVA HOJA</button> 
+    </div>
+
+    <script>
+        // JS: Sigue siendo simple para principiantes
+        var n = prompt("Nombre:");
+        var a = prompt("Apellidos:");
+        var f = prompt("Fecha de nacimiento:");
+        var s = prompt("Sexo (Masculino / Femenino):");
+        var g = prompt("Tipo de sangre:");
+        var h = prompt("Altura (pulgadas):");
+        var w = prompt("Peso (kg):");
+
+        if (n && s) {
+            document.getElementById("txtNombre").innerText = n;
+            document.getElementById("txtApellidos").innerText = a;
+            document.getElementById("txtFecha").innerText = f;
+            document.getElementById("txtSangre").innerText = g;
+            document.getElementById("txtAltura").innerText = h;
+            document.getElementById("txtPeso").innerText = w;
+
+            var pilarIcono = document.getElementById("icono");
+            var genero = s.toLowerCase();
+
+            if (genero == "masculino") {
+                pilarIcono.innerText = "🧑🏼";
+                pilarIcono.className = "azul";
+            } else if (genero == "femenino") {
+                pilarIcono.innerText = "👱🏻‍♀️";
+                pilarIcono.className = "rosa";
+            } else {
+                pilarIcono.innerText = "👤";
+            }
+
+            document.getElementById("miTarjeta").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
